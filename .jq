@@ -40,3 +40,13 @@ def freq_by(f):
 def freq: freq_by(.);
 
 def intersection($a1; $a2): $a1 - ($a1 - $a2) | unique;
+
+def sub_keys($re; $sub):
+    walk(
+        if type == "object" then
+            with_entries(.key |= sub($re; $sub))
+        end
+    )
+;
+
+def as_array: if . == "null" or type == "array" then . else [.] end;
